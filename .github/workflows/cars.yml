@@ -1,0 +1,35 @@
+name: Cars
+on:
+  push:
+    branches: [main]
+    paths: ["tools/car_glb.py", ".github/workflows/cars.yml", "cars/**"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Blender
+        uses: actions/cache@v4
+        with:
+          path: dl
+          key: blender423-women-v1
+      - name: Blender
+        run: |
+          mkdir -p dl
+          [ -f dl/blender.tar.xz ] || curl -sSL -o dl/blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz
+          tar -xJf dl/blender.tar.xz
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 > /dev/null
+      - name: Build cars
+        run: |
+          mkdir -p out
+          B=./blender-4.2.3-linux-x64/blender
+          $B -b -P tools/car_glb.py -- cars/benz190/scene.gltf out/benz190.glb 50000 2>&1 | grep -E "CAR|Error|Traceback|line " | head -40
+          $B -b -P tools/car_glb.py -- cars/porsche930/scene.gltf out/porsche930.glb 65000 2>&1 | grep -E "CAR|Error|Traceback|line " | head -40
+          ls -la out
+          test -f out/benz190.glb && test -f out/porsche930.glb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cars
+          path: out
