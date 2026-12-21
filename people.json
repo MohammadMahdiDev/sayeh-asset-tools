@@ -1,0 +1,12 @@
+{"people": [
+ {"name": "arash_mh", "proxy": "male1591/male1591.proxy", "skin": "young_caucasian_male/young_caucasian_male.mhmat",
+  "hair": "short02/short02.mhclo", "eyebrows": "eyebrow001/eyebrow001.mhclo",
+  "clothes": ["male_casualsuit02/male_casualsuit02.mhclo", "shoes02/shoes02.mhclo"],
+  "phenotype": {"gender": 1.0, "age": 0.5, "muscle": 0.58, "weight": 0.48, "height": 0.55, "proportions": 0.6,
+   "race": {"caucasian": 0.78, "asian": 0.14, "african": 0.08}}},
+ {"name": "npc_mh_elder", "proxy": "male1591/male1591.proxy", "skin": "old_caucasian_male/old_caucasian_male.mhmat",
+  "hair": "short04/short04.mhclo", "eyebrows": "eyebrow005/eyebrow005.mhclo",
+  "clothes": ["male_worksuit01/male_worksuit01.mhclo", "shoes04/shoes04.mhclo"],
+  "phenotype": {"gender": 1.0, "age": 0.85, "muscle": 0.42, "weight": 0.6, "height": 0.45, "proportions": 0.5,
+   "race": {"caucasian": 0.8, "asian": 0.12, "african": 0.08}}}
+]}
