@@ -136,7 +136,7 @@ def align_rest(rig, src, mapping):
 def retarget(rig, src, mapping, act, name):
     src.animation_data.action = act
     f0, f1 = int(act.frame_range[0]), int(act.frame_range[1])
-    names = [b for b in ordered(rig) if mapping.get(b) in src.data.bones]
+    names = [b for b in ordered(rig) if b in mapping and mapping[b] in src.data.bones]
     rs_rest = {b: (src.matrix_world @ src.data.bones[mapping[b]].matrix_local).to_quaternion() for b in names}
     rt_rest = {b: (rig.matrix_world @ rig.data.bones[b].matrix_local).to_quaternion() for b in names}
     h_src = (src.matrix_world @ src.data.bones[mapping["Hips"]].head_local)
