@@ -18,7 +18,9 @@ def game_name(n):
 def clear_scene():
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete()
-    for coll in (bpy.data.meshes, bpy.data.armatures, bpy.data.actions, bpy.data.materials, bpy.data.images):
+    for a in list(bpy.data.actions):
+        bpy.data.actions.remove(a)
+    for coll in (bpy.data.meshes, bpy.data.armatures, bpy.data.materials, bpy.data.images):
         for x in list(coll):
             if x.users == 0:
                 coll.remove(x)
@@ -116,7 +118,8 @@ def align_rest(rig, src, mapping):
         sn = mapping.get(bn)
         if sn is None or sn not in src.data.bones:
             continue
-        if bn in ("Hips",):
+        # only the limbs differ between the two rest poses (T vs A); spine, neck and head keep their own
+        if bn in ("Hips", "Spine", "Spine01", "Spine02", "neck", "Head") or "Hand" in bn and bn not in ("LeftHand", "RightHand"):
             continue
         pb = rig.pose.bones[bn]
         sb = src.data.bones[sn]
