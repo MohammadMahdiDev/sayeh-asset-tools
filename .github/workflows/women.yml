@@ -1,0 +1,37 @@
+name: Women
+on:
+  push:
+    branches: [main]
+    paths: ["tools/shrink_glb.py", ".github/workflows/women.yml"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Blender
+        uses: actions/cache@v4
+        with:
+          path: dl
+          key: blender423-women-v1
+      - name: Download
+        run: |
+          mkdir -p dl
+          [ -f dl/blender.tar.xz ] || curl -sSL -o dl/blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz
+          tar -xJf dl/blender.tar.xz
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 > /dev/null
+          # Grab3D, CC0 1.0 (https://grab3d.com/license/)
+          curl -sSL -o bw.glb https://grab3d.com/dl/business-woman-rigged/business-woman-rigged.glb
+          curl -sSL -o judge.glb https://grab3d.com/dl/judge-rigged/judge-rigged.glb
+      - name: Shrink
+        run: |
+          B=./blender-4.2.3-linux-x64/blender
+          $B -b -P tools/shrink_glb.py -- bw.glb out/npc_w_office npc_w_office 15000 2>&1 | grep -E "PERSON|Error|Traceback|line " | head -40
+          $B -b -P tools/shrink_glb.py -- judge.glb out/npc_w_coat npc_w_coat 15000 2>&1 | grep -E "PERSON|Error|Traceback|line " | head -40
+          ls -laR out
+          test -f out/npc_w_office/npc_w_office.gltf && test -f out/npc_w_coat/npc_w_coat.gltf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: women
+          path: out
