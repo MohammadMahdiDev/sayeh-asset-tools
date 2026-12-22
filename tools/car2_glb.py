@@ -8,6 +8,8 @@
 #               {"instance": regex, "at": {"FL": [x, y, z], ...}}  copies of a template wheel at each hub
 #   length      the car's real length in metres (longest horizontal side), whole model scaled to it
 #   target      triangle budget: body parts decimated to fit (wheels decimated to wheel_target each)
+#   tex_max     (optional) longest side of every texture in pixels, larger ones scaled down
+#   base_only   (optional) true: only the baseColor textures stay (normal, metallic and roughness unlinked)
 import bpy, bmesh, sys, json, re, math
 from mathutils import Vector, Matrix
 argv = sys.argv[sys.argv.index("--") + 1:]
@@ -147,6 +149,26 @@ if "length" in cfg:
     for o in meshes():
         o.data.transform(Matrix.Scale(k, 4)); o.location = o.location * k
     print("CAR scale", round(k, 4))
+# Phase 10i (game task 5, lag): smaller textures, baseColor only
+if cfg.get("base_only"):
+    for mat in bpy.data.materials:
+        if not mat.use_nodes:
+            continue
+        nt = mat.node_tree
+        for n in nt.nodes:
+            if n.type == 'BSDF_PRINCIPLED':
+                for inp in ("Normal", "Metallic", "Roughness"):
+                    if inp in n.inputs:
+                        for l in list(n.inputs[inp].links):
+                            nt.links.remove(l)
+tm = cfg.get("tex_max")
+if tm:
+    for im in bpy.data.images:
+        w, h = im.size[0], im.size[1]
+        if max(w, h) > tm:
+            k = tm / max(w, h)
+            im.scale(max(1, int(w * k)), max(1, int(h * k)))
+            print("CAR tex", im.name, (w, h), "->", tuple(im.size))
 lo, hi = bbox(meshes())
 print("CAR out tris", sum(tri(o) for o in meshes()), "wheels", len(wheels), "size", [round(x, 3) for x in (hi - lo)])
 bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', export_image_format='AUTO', export_apply=True)

@@ -1,7 +1,7 @@
 {
  "src": "cars/logan/source.glb",
  "length": 4.4,
- "target": 30000,
+ "target": 15000,
  "wheel_target": 1200,
  "front_sign": 1,
  "drop": [
@@ -10,5 +10,7 @@
  "wheels": {
   "split": "^/(Rezina|Disk|Bolt)_low"
  },
- "out": "out/logan.glb"
+ "out": "out/logan.glb",
+ "tex_max": 512,
+ "base_only": true
 }

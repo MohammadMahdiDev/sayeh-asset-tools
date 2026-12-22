@@ -1,7 +1,7 @@
 {
  "src": "cars/xantia/scene.gltf",
  "length": 4.44,
- "target": 40000,
+ "target": 15000,
  "wheel_target": 900,
  "drop": [
   "/mflanc_rim_15x7_(evo|ralliart|cedia)/",
