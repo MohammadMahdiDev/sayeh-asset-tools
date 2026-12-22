@@ -1,0 +1,237 @@
+{
+ "accessors": [
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 758,
+   "max": [
+    2.6513419151306152,
+    1.2033054828643799,
+    0.9599424600601196
+   ],
+   "min": [
+    -2.652033567428589,
+    -1.2033054828643799,
+    -0.9300324320793152
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "byteOffset": 9096,
+   "componentType": 5126,
+   "count": 758,
+   "max": [
+    1.0,
+    0.9999761581420898,
+    0.9996594786643982
+   ],
+   "min": [
+    -0.9997562766075134,
+    -0.9999761581420898,
+    -0.9999933242797852
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 758,
+   "max": [
+    0.9115931391716003,
+    0.9305054545402527
+   ],
+   "min": [
+    0.06157779321074486,
+    0.08442623168230057
+   ],
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 0,
+   "componentType": 5125,
+   "count": 2712,
+   "type": "SCALAR"
+  }
+ ],
+ "asset": {
+  "extras": {
+   "author": "LEON elenaisakova248 (https://sketchfab.com/elenaisakova248)",
+   "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/peugeot-206-sedan-c15a1c65e9b248659ee4f2029c623cc0",
+   "title": "Peugeot 206 Sedan"
+  },
+  "generator": "Sketchfab-17.8.0",
+  "version": "2.0"
+ },
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 10848,
+   "name": "floatBufferViews",
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 6064,
+   "byteOffset": 10848,
+   "byteStride": 8,
+   "name": "floatBufferViews",
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 18192,
+   "byteOffset": 16912,
+   "byteStride": 12,
+   "name": "floatBufferViews",
+   "target": 34962
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 35104,
+   "uri": "scene.bin"
+  }
+ ],
+ "images": [
+  {
+   "uri": "textures/Material.001_baseColor.png"
+  }
+ ],
+ "materials": [
+  {
+   "name": "Material.001",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0
+    },
+    "metallicFactor": 0.0
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "Object_0",
+   "primitives": [
+    {
+     "attributes": {
+      "NORMAL": 1,
+      "POSITION": 0,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0,
+     "mode": 4
+    }
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "children": [
+    1
+   ],
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.220446049250313e-16,
+    -1.0,
+    0.0,
+    0.0,
+    1.0,
+    2.220446049250313e-16,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "name": "Sketchfab_model"
+  },
+  {
+   "children": [
+    2
+   ],
+   "name": "root"
+  },
+  {
+   "children": [
+    3
+   ],
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.220446049250313e-16,
+    1.0,
+    0.0,
+    0.0,
+    -1.0,
+    2.220446049250313e-16,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "name": "GLTF_SceneRootNode"
+  },
+  {
+   "children": [
+    4
+   ],
+   "matrix": [
+    -2.9802322387695312e-08,
+    2.980232327587373e-08,
+    -0.9999999999999991,
+    0.0,
+    0.9501279592514029,
+    -2.831601975117337e-08,
+    -2.831602059505652e-08,
+    0.0,
+    -2.980232327587373e-08,
+    -0.9999999999999991,
+    -2.9802322387695312e-08,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "name": "Plane_0"
+  },
+  {
+   "mesh": 0,
+   "name": "Object_4"
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987,
+   "wrapS": 10497,
+   "wrapT": 10497
+  }
+ ],
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Sketchfab_Scene",
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  }
+ ]
+}

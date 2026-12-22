@@ -1,0 +1,10 @@
+{
+ "src": "cars/p206sd/scene.gltf",
+ "length": 4.19,
+ "target": 8000,
+ "front_sign": 1,
+ "wheels": {
+  "detect": true
+ },
+ "out": "out/p206sd.glb"
+}

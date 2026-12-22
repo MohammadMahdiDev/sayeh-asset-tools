@@ -1,0 +1,14 @@
+{
+ "src": "cars/zamyad/scene.gltf",
+ "length": 4.7,
+ "target": 8000,
+ "wheels": {
+  "join": {
+   "FL": "^/Wheel_FL_",
+   "FR": "^/Wheel_FR_",
+   "RL": "^/Wheel_RL_",
+   "RR": "^/Wheel_RR_"
+  }
+ },
+ "out": "out/zamyad.glb"
+}

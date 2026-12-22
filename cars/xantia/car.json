@@ -1,0 +1,58 @@
+{
+ "src": "cars/xantia/scene.gltf",
+ "length": 4.44,
+ "target": 40000,
+ "wheel_target": 900,
+ "drop": [
+  "/mflanc_rim_15x7_(evo|ralliart|cedia)/",
+  "/mflanc_rim_16x7/",
+  "brakedrum",
+  "needle",
+  "exhaust",
+  "heatshield",
+  "fueltank",
+  "halfshaft",
+  "/mflanc_hub_",
+  "lowerarm",
+  "pedal",
+  "steeringrack",
+  "/mflanc_strut",
+  "subframe",
+  "swaybar",
+  "trailingarm",
+  "transmission",
+  "/mflanc_steer/",
+  "/chassis\\.\\d+/",
+  "/mflanc_body\\.\\d+/",
+  "_cedia/"
+ ],
+ "drop_mats": [
+  "^logo$"
+ ],
+ "wheels": {
+  "instance": "/mflanc_rim_15x7/|/mflanc_hubcap_15x7/",
+  "at": {
+   "FL": [
+    0.71,
+    0.35,
+    1.3
+   ],
+   "FR": [
+    -0.71,
+    0.35,
+    1.3
+   ],
+   "RL": [
+    0.655,
+    0.31,
+    -1.355
+   ],
+   "RR": [
+    -0.655,
+    0.31,
+    -1.355
+   ]
+  }
+ },
+ "out": "out/xantia.glb"
+}

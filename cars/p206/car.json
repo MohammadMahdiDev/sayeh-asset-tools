@@ -1,0 +1,14 @@
+{
+ "src": "cars/p206/scene.gltf",
+ "length": 3.83,
+ "target": 8000,
+ "wheels": {
+  "join": {
+   "FL": "^/FL_Material",
+   "FR": "^/FR_Material",
+   "RL": "^/RL_Material",
+   "RR": "^/RR_Material"
+  }
+ },
+ "out": "out/p206.glb"
+}

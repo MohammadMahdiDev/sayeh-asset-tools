@@ -1,0 +1,11 @@
+Model Information:
+* title:	Peugeot 206 Sedan
+* source:	https://sketchfab.com/3d-models/peugeot-206-sedan-c15a1c65e9b248659ee4f2029c623cc0
+* author:	LEON elenaisakova248 (https://sketchfab.com/elenaisakova248)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Peugeot 206 Sedan" (https://sketchfab.com/3d-models/peugeot-206-sedan-c15a1c65e9b248659ee4f2029c623cc0) by LEON elenaisakova248 (https://sketchfab.com/elenaisakova248) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

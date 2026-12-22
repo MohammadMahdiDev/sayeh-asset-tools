@@ -1,0 +1,11 @@
+Model Information:
+* title:	Citroën Xantia 1993-2001
+* source:	https://sketchfab.com/3d-models/citroen-xantia-1993-2001-7161aaace67441b4b3b42567f339c452
+* author:	szymonpasterczyk734 (https://sketchfab.com/szymonpasterczyk734)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Citroën Xantia 1993-2001" (https://sketchfab.com/3d-models/citroen-xantia-1993-2001-7161aaace67441b4b3b42567f339c452) by szymonpasterczyk734 (https://sketchfab.com/szymonpasterczyk734) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
