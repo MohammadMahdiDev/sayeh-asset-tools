@@ -1,0 +1,5 @@
+{
+ "src": "cars/samand/source.glb",
+ "target": 20000,
+ "out": "out/samand.glb"
+}

@@ -2,7 +2,7 @@ name: Cars
 on:
   push:
     branches: [main]
-    paths: ["tools/car_glb.py", ".github/workflows/cars.yml", "cars/**"]
+    paths: ["tools/car_glb.py", "tools/car2_glb.py", "tools/decimate_glb.py", ".github/workflows/cars.yml", "cars/**"]
   workflow_dispatch:
 jobs:
   build:
@@ -25,15 +25,19 @@ jobs:
         run: |
           mkdir -p out
           B=./blender-4.2.3-linux-x64/blender
-          $B -b -P tools/car_glb.py -- cars/benz190/scene.gltf out/benz190.glb 50000 2>&1 | grep -E "CAR|Error|Traceback|line " | head -40
-          $B -b -P tools/car_glb.py -- cars/porsche930/scene.gltf out/porsche930.glb 65000 2>&1 | grep -E "CAR|Error|Traceback|line " | head -40
+          $B -b -P tools/car_glb.py -- cars/benz190/scene.gltf out/benz190.glb 20000 2>&1 | grep -E "CAR|Error|Traceback|line " | head -40
+          $B -b -P tools/car_glb.py -- cars/porsche930/scene.gltf out/porsche930.glb 20000 2>&1 | grep -E "CAR|Error|Traceback|line " | head -40
           # Phase 10f: the five new cars, each from its cars/<name>/car.json (tools/car2_glb.py)
           for c in cars/*/car.json; do
             $B -b -P tools/car2_glb.py -- $c 2>&1 | grep -E "CAR|Error|Traceback|line " | head -60
           done
+          # Phase 10i: finished GLBs decimated as they are (names and textures kept)
+          for c in cars/*/decimate.json; do
+            $B -b -P tools/decimate_glb.py -- $c 2>&1 | grep -E "DEC|Error|Traceback|line " | head -20
+          done
           ls -la out
           test -f out/benz190.glb && test -f out/porsche930.glb
-          for n in logan xantia zamyad p206 p206sd; do test -f out/$n.glb; done
+          for n in logan xantia zamyad p206 p206sd samand; do test -f out/$n.glb; done
       - uses: actions/upload-artifact@v4
         with:
           name: cars
